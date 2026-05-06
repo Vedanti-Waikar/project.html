@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Virtual Lab | Linear Differential Equations (Constant Coefficients)</title>
+    <!-- Font Awesome & MathJax -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #1a2530);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .pcce-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-right: 25px;
+            border-right: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .pcce-logo-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 8px;
+            background-color: white;
+            padding: 5px;
+        }
+
+        .pcce-logo-text .main {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .pcce-logo-text .sub {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .virtual-labs-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .virtual-labs-logo i {
+            font-size: 32px;
+            color: #3498db;
+        }
+
+        .virtual-labs-logo h1 {
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Main Layout */
+        .main-content {
+            display: flex;
+            margin-top: 30px;
+            gap: 30px;
+        }
+
+        .sidebar {
+            flex: 0 0 280px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 20px 0;
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            padding: 0 20px 15px;
+            color: #2c3e50;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 12px 25px;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: #f8f9fa;
+            border-left-color: #3498db;
+        }
+
+        .nav-item.active {
+            background-color: #f0f7ff;
+            border-left-color: #3498db;
+            color: #3498db;
+            font-weight: 500;
+        }
+
+        .content {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 30px;
+            min-height: 600px;
+        }
+
+        .content-header h2 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .theory-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fefefe;
+            margin: 20px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .theory-table th, .theory-table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            vertical-align: top;
+        }
+        .theory-table th {
+            background: #2c3e50;
+            color: white;
+            font-weight: 600;
+        }
+        .theory-table tr:nth-child(even) {
+            background: #f9f9ff;
+        }
+
+        .sim-panel {
+            background: #f0f7ff;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            color: #1e4663;
+        }
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+        .btn-calc {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-calc:hover {
+            background: #1f618d;
+            transform: translateY(-2px);
+        }
+        .step-result {
+            background: #ffffffdd;
+            border-left: 5px solid #2c3e50;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+        .mcq-block {
+            margin: 20px 0;
+        }
+        .feedback-highlight {
+            background: #e9f7e1;
+            border-left: 5px solid #2ecc71;
+            padding: 15px;
+            margin-top: 10px;
+        }
+        .back-btn {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            color: #7f8c8d;
+        }
+        @media (max-width: 800px) {
+            .main-content { flex-direction: column; }
+            .sidebar { width: 100%; }
+        }
+        .hidden { display: none; }
+        .card-page { animation: fade 0.2s ease; }
+        @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-container">
+        <div class="logo-section">
+            <div class="pcce-logo-container">
+                <img src="https://raw.githubusercontent.com/dineshkute90/virtual_lab_LAUC/main/pccoe.png" alt="PCCoE Logo" class="pcce-logo-img" onerror="this.src='https://via.placeholder.com/60?text=PCCoE'">
+                <div class="pcce-logo-text"><div class="main">APPLIED SCIENCES & HUMANITIES</div><div class="sub">Pimpri Chinchwad College of Engineering</div></div>
+            </div>
+            <div class="virtual-labs-logo"><i class="fas fa-flask"></i><h1>Virtual <span>Labs</span></h1></div>
+        </div>
+        <div class="user-info"><i class="fas fa-user-circle"></i><span>Student</span></div>
+    </div>
+</header>
+
+<div class="container main-content">
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <h3><i class="fas fa-cogs"></i> Modules</h3>
+        <ul class="nav-menu">
+            <li class="nav-item active" data-nav="aim"><i class="fas fa-bullseye"></i> Aim</li>
+            <li class="nav-item" data-nav="theory"><i class="fas fa-book"></i> Theory (Shortcut Methods)</li>
+            <li class="nav-item" data-nav="simulation"><i class="fas fa-calculator"></i> P.I. Calculator</li>
+            <li class="nav-item" data-nav="pretest"><i class="fas fa-question-circle"></i> Pretest</li>
+            <li class="nav-item" data-nav="posttest"><i class="fas fa-check-double"></i> Posttest</li>
+            <li class="nav-item" data-nav="examples"><i class="fas fa-chalkboard-user"></i> Solved Examples</li>
+        </ul>
+    </div>
+
+    <!-- Dynamic Content Area -->
+    <div class="content" id="dynamicContent">
+        <!-- AIM -->
+        <div id="aim-view" class="card-page">
+            <div class="content-header"><h2>🎯 Aim</h2><p>Understanding shortcut methods for Particular Integral</p></div>
+            <div class="page-content-box">
+                <p>To find the Particular Integral (P.I.) of linear differential equations with constant coefficients using <strong>shortcut rules</strong> without solving the complete complementary function. This lab focuses on:</p>
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                    <li>Case I: \( f(x) = e^{ax} \) → Replace \( D \) by \( a \)</li>
+                    <li>Case II: \( f(x) = \sin(ax+b) \) or \( \cos(ax+b) \) → Replace \( D^2 \) by \( -a^2 \)</li>
+                    <li>Case III: Polynomial \( x^m \) → Binomial expansion of \( \frac{1}{f(D)} \)</li>
+                    <li>Case IV: \( e^{ax}V \) and \( xV \) → Shift Theorem</li>
+                    <li><strong>Failure Cases:</strong> If \( \phi(a)=0 \) multiply by \( x \) and differentiate denominator.</li>
+                </ul>
+                <p><i class="fas fa-flask"></i> Interactive calculator demonstrates step-by-step application.</p>
+            </div>
+        </div>
+
+        <!-- THEORY: Table of shortcut methods -->
+        <div id="theory-view" class="card-page hidden">
+            <div class="content-header"><h2>📖 Shortcut Methods for P.I. (Constant Coefficients)</h2><p>Rules for \( \frac{1}{f(D)} Q(x) \)</p></div>
+            <table class="theory-table">
+                <thead><tr><th>Case</th><th>Form of \( Q(x) \)</th><th>Shortcut / Formula</th><th>Failure Handling</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Case I</strong></td><td>\( e^{ax} \)</td><td>\( \text{P.I.} = \frac{1}{f(D)}e^{ax} = \frac{e^{ax}}{f(a)} ,\ f(a)\neq 0 \)</td><td>If \( f(a)=0 \), P.I. = \( x \cdot \frac{1}{f'(D)} e^{ax} \)</td></tr>
+                    <tr><td><strong>Case II</strong></td><td>\( \sin(ax+b) \ \text{or} \ \cos(ax+b) \)</td><td>Replace \( D^2 = -a^2 \), evaluate \( \frac{1}{\phi(-a^2)} \sin(ax+b) \)</td><td>If denominator zero, multiply by \( x \) and differentiate w.r.t \( a \)</td></tr>
+                    <tr><td><strong>Case III</strong></td><td>\( x^m \) (polynomial)</td><td>Expand \( \frac{1}{f(D)} = [f(D)]^{-1} \) using binomial theorem, apply on \( x^m \)</td><td>—</td></tr>
+                    <tr><td><strong>Case IV</strong></td><td>\( e^{ax} V(x) \)</td><td>Shift theorem: \( \frac{1}{f(D)} e^{ax}V = e^{ax} \frac{1}{f(D+a)} V \)</td><td>If \( f(a)=0 \) use derivative rule (\( x \) times)</td></tr>
+                    <tr><td><strong>Case V</strong></td><td>\( x V(x) \)</td><td>\( \frac{1}{f(D)} x V = x \frac{1}{f(D)} V - \frac{f'(D)}{[f(D)]^2} V \)</td><td>Generalized shift</td></tr>
+                </tbody>
+            </table>
+            <div class="sim-panel"><i class="fas fa-lightbulb"></i> <strong>Note:</strong> Failure occurs when the operator annihilates the input — then multiply by x and differentiate.</div>
+        </div>
+
+        <!-- SIMULATION: Particular Integral Calculator (Step-by-step) -->
+        <div id="simulation-view" class="card-page hidden">
+            <div class="content-header"><h2>🧪 P.I. Calculator (Shortcut Method)</h2><p>Select Case & Input parameters → Instant step-by-step P.I.</p></div>
+            <div class="sim-panel">
+                <div class="input-group">
+                    <label>Differential Operator: \( f(D) = D^2 + pD + q \)  (Base)</label>
+                    <div style="display: flex; gap: 10px; flex-wrap:wrap;">
+                        <input type="number" id="coeff_p" placeholder="p (coeff of D)" value="-5" step="1">
+                        <input type="number" id="coeff_q" placeholder="q (constant)" value="6" step="1">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Case Selection</label>
+                    <select id="caseSelect">
+                        <option value="exp">Case I: \( Q(x)=e^{ax} \)</option>
+                        <option value="sin">Case II: \( Q(x)=\sin(ax+b) \)</option>
+                        <option value="cos">Case II: \( Q(x)=\cos(ax+b) \)</option>
+                        <option value="poly">Case III: \( Q(x)=x^m \) (polynomial)</option>
+                        <option value="expV">Case IV: \( e^{ax}V(x) \) [V simple: x^k]</option>
+                    </select>
+                </div>
+                <div id="dynamicInputs"></div>
+                <button class="btn-calc" id="computePI"><i class="fas fa-sync-alt"></i> Compute P.I.</button>
+                <div id="piResult" class="step-result"><strong>Result:</strong> Fill parameters and click compute</div>
+            </div>
+        </div>
+
+        <!-- PRETEST: 5 MCQs based on failure and substitution rules -->
+        <div id="pretest-view" class="card-page hidden">
+            <div class="content-header"><h2>📝 Pretest</h2><p>Check your understanding of shortcut methods & failure cases.</p></div>
+            <div id="pretestQuestions"></div>
+            <button id="submitPretest" class="btn-calc" style="margin-top: 15px;">Submit Pretest</button>
+            <div id="pretestFeedback" class="feedback-highlight hidden"></div>
+        </div>
+
+        <!-- POSTTEST: Similar structure but different order -->
+        <div id="posttest-view" class="card-page hidden">
+            <div class="content-header"><h2>✅ Posttest</h2><p>Reinforce knowledge on P.I. methods</p></div>
+            <div id="posttestQuestions"></div>
+            <button id="submitPosttest" class="btn-calc">Submit Posttest</button>
+            <div id="posttestFeedback" class="feedback-highlight hidden"></div>
+        </div>
+
+        <!-- SOLVED EXAMPLES from reference images -->
+        <div id="examples-view" class="card-page hidden">
+            <div class="content-header"><h2>📚 Solved Examples (Shortcut Methods)</h2></div>
+            <div class="page-content-box">
+                <h4>Example 1: \((D^2 - 5D + 6)y = 3e^{5x}\)</h4>
+                <p>Case I: \(P.I. = \frac{3e^{5x}}{(5)^2 -5(5)+6} = \frac{3e^{5x}}{25-25+6} = \frac{3e^{5x}}{6} = \frac{e^{5x}}{2}\).</p>
+                <h4>Example 2: \((D^2+1)y = \sin 2x\)</h4>
+                <p>Replace \(D^2 = -4\): \(P.I. = \frac{\sin 2x}{-4+1} = \frac{\sin 2x}{-3} = -\frac{1}{3}\sin 2x\).</p>
+                <h4>Example 3 (Failure): \((D^2 - 5D + 6)y = e^{2x}\)</h4>
+                <p>Here \(f(2)=4-10+6=0\) → failure. Multiply by \(x\): \(P.I. = x \cdot \frac{1}{2D-5}e^{2x} = x \cdot \frac{e^{2x}}{2\cdot2 -5} = x \cdot \frac{e^{2x}}{-1} = -xe^{2x}\).</p>
+                <h4>Example 4: \((D^2+3D+2)y = x^2\)</h4>
+                <p>Expand \(\frac{1}{1+3D+ D^2}\) binomial: \( \frac{1}{2}[1 - \frac{3D}{2} + \dots ]x^2 \) → P.I = \(\frac{x^2}{2} - \frac{3x}{2} + \frac{7}{4}\).</p>
+                <h4>Example 5: Shift theorem: \((D^2-4D+3)y = e^{2x} x\)</h4>
+                <p>\(P.I. = e^{2x} \frac{1}{(D+2)^2 -4(D+2)+3} x = e^{2x} \frac{1}{D^2-1}x = e^{2x}(-x)\).</p>
+            </div>
+        </div>
+    </div>
+</div>
+<footer>© Virtual Lab – Linear Differential Equations | PCCoE Applied Sciences</footer>
+
+<script>
+    // -------------------- utility --------------------
+    const views = ['aim', 'theory', 'simulation', 'pretest', 'posttest', 'examples'];
+    function showView(viewId) {
+        views.forEach(v => {
+            const el = document.getElementById(v + '-view');
+            if(el) el.classList.add('hidden');
+        });
+        const activeEl = document.getElementById(viewId + '-view');
+        if(activeEl) activeEl.classList.remove('hidden');
+        // update sidebar active
+        document.querySelectorAll('.nav-item').forEach(item => {
+            const navVal = item.getAttribute('data-nav');
+            if(navVal === viewId) item.classList.add('active');
+            else item.classList.remove('active');
+        });
+        // Force MathJax re-render
+        if(window.MathJax) MathJax.typesetPromise();
+    }
+
+    // MCQ data (Pretest & Posttest could share but separate answer tracking)
+    const questionBank = [
+        { text: "For \((D^2 - 3D + 2)y = e^{2x}\), the Particular Integral when \(\phi(2)=0\) is obtained by:", options: ["Multiply by x and use \(\frac{x e^{2x}}{2D-3}\)", "Direct substitution", "Use \(e^{2x}/0\)", "Expand in series"], correct: 0 },
+        { text: "Case II: To find P.I. of \((D^2+4)y = \sin(3x)\), we replace \(D^2\) by:", options: ["9", "-9", "3", "-3"], correct: 1 },
+        { text: "For failure case when \(f(a)=0\) for exponential input, the correct formula is:", options: ["\(x\frac{1}{f'(D)} e^{ax}\)", "\(\frac{e^{ax}}{f'(a)}\)", "\(\frac{x e^{ax}}{f'(a)}\)", "\(\frac{e^{ax}}{x f(a)}\)"], correct: 2 },
+        { text: "Shift theorem states: \(\frac{1}{f(D)} e^{ax} V(x) = \)", options: ["\(e^{ax} \frac{1}{f(D+a)}V(x)\)", "\(e^{ax} \frac{1}{f(D)}V(x)\)", "\(\frac{1}{f(D+a)}e^{ax}V\)", "\(e^{ax} f(D+a)V\)"], correct: 0 },
+        { text: "For \((D^2+9)y = \cos 3x\), the P.I. is (failure case):", options: ["\(\frac{x \sin 3x}{6}\)", "\(\frac{x \cos 3x}{6}\)", "\(\frac{\sin 3x}{6}\)", "\(\frac{x \sin 3x}{3}\)"], correct: 0 }
+    ];
+    // Additional posttest uses similar but different mix (just reshuffle or slight variants)
+    const posttestBank = [
+        { text: "If \(f(D) = (D-2)(D-3)\), \(Q(x)=e^{3x}\) we have:", options: ["Failure because f(3)=0", "Direct formula gives \(e^{3x}/0\)", "P.I. = \(xe^{3x}\)", "All correct"], correct: 0 },
+        { text: "For \(\sin(ax+b)\), the substitution \(D^2 = -a^2\) is valid when:", options: ["Denominator non-zero", "Always valid", "Only if a=0", "Never"], correct: 0 },
+        { text: "General rule for failure in exponential case:", options: ["Multiply by x and differentiate denominator w.r.t D", "Multiply by x and set D=a", "Multiply by x and evaluate at derivative", "Use L'Hospital directly"], correct: 0 },
+        { text: "Find P.I. of \((D^2-4D+4)y = e^{2x}\):", options: ["\(x^2 e^{2x}/2\)", "\(x e^{2x}\)", "\(e^{2x}/2\)", "\(xe^{2x}/2\)"], correct: 0 },
+        { text: "Case III for \(x^2\) uses:", options: ["Binomial expansion of inverse operator", "Direct integration", "Substitution D=0", "None"], correct: 0 }
+    ];
+
+    function buildMCQ(containerId, questions, submitBtnId, feedbackId, testType) {
+        const container = document.getElementById(containerId);
+        if(!container) return;
+        container.innerHTML = '';
+        questions.forEach((q, idx) => {
+            const div = document.createElement('div');
+            div.className = 'mcq-question';
+            div.innerHTML = `<p><strong>Q${idx+1}:</strong> ${q.text}</p>`;
+            q.options.forEach((opt, optIdx) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'mcq-option';
+                optDiv.innerHTML = `<input type="radio" name="q${idx}" value="${optIdx}" id="q${idx}_${optIdx}"> <label for="q${idx}_${optIdx}">${opt}</label>`;
+                div.appendChild(optDiv);
+            });
+            container.appendChild(div);
+        });
+        document.getElementById(submitBtnId).onclick = () => {
+            let score = 0;
+            questions.forEach((q, idx) => {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                if(sele
